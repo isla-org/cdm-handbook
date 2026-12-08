@@ -1,0 +1,900 @@
+{
+    "@model": "cdm",
+    "@type": "cdm.event.common.BusinessEvent",
+    "@version": "7.11.0",
+    "@key": "d2fd37bc",
+    "eventDate": "2025-06-10",
+    "effectiveDate": "2025-06-10",
+    "instruction": [
+        {
+            "primitiveInstruction": {
+                "quantityChange": {
+                    "change": [
+                        {
+                            "quantity": {
+                                "value": 0,
+                                "unit": {
+                                    "financialUnit": "Share"
+                                }
+                            },
+                            "effectiveDate": {
+                                "adjustableDate": {
+                                    "adjustedDate": {
+                                        "@data": "2025-06-10"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "quantity": {
+                                "value": 0,
+                                "unit": {
+                                    "currency": {
+                                        "@data": "GBP"
+                                    }
+                                }
+                            },
+                            "effectiveDate": {
+                                "adjustableDate": {
+                                    "adjustedDate": {
+                                        "@data": "2025-06-10"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "direction": "Replace"
+                }
+            },
+            "before": {
+                "trade": {
+                    "product": {
+                        "taxonomy": [
+                            {
+                                "source": "ISDA",
+                                "value": {
+                                    "name": {
+                                        "@data": "SecurityLending"
+                                    }
+                                },
+                                "calculated": true
+                            }
+                        ],
+                        "economicTerms": {
+                            "effectiveDate": {
+                                "adjustableDate": {
+                                    "unadjustedDate": "2025-05-15"
+                                }
+                            },
+                            "payout": [
+                                {
+                                    "@type": "cdm.product.template.AssetPayout",
+                                    "payerReceiver": {
+                                        "payer": "Party1",
+                                        "receiver": "Party2"
+                                    },
+                                    "priceQuantity": {
+                                        "quantitySchedule": {
+                                            "@ref:scoped": "AssetQuantity-1"
+                                        },
+                                        "priceSchedule": [
+                                            {
+                                                "@ref:scoped": "AssetPrice-1"
+                                            },
+                                            {
+                                                "@ref:scoped": "LendingFee-1"
+                                            }
+                                        ]
+                                    },
+                                    "settlementTerms": {
+                                        "settlementType": "Physical",
+                                        "settlementDate": {
+                                            "adjustableOrRelativeDate": {
+                                                "unadjustedDate": "2025-05-16"
+                                            }
+                                        },
+                                        "securitySettlementCentre": "SecuritySettlementCentre",
+                                        "cashSettlementCentre": "CashSettlementCentre"
+                                    },
+                                    "assetLeg": [
+                                        {
+                                            "settlementDate": {
+                                                "adjustableDate": {
+                                                    "adjustedDate": {
+                                                        "@data": "2025-05-16"
+                                                    }
+                                                }
+                                            },
+                                            "deliveryMethod": "FreeOfPayment"
+                                        }
+                                    ],
+                                    "underlier": {
+                                        "@type": "cdm.base.staticdata.asset.common.Security",
+                                        "identifier": [
+                                            {
+                                                "identifier": {
+                                                    "@data": "GB00BDR05C01"
+                                                },
+                                                "identifierType": "ISIN"
+                                            }
+                                        ],
+                                        "assetType": "Security",
+                                        "securityType": "Equity"
+                                    },
+                                    "minimumFee": {
+                                        "value": 10,
+                                        "unit": {
+                                            "currency": {
+                                                "@data": "USD"
+                                            }
+                                        }
+                                    }
+                                }
+                            ],
+                            "collateral": {
+                                "collateralPortfolio": [
+                                    {
+                                        "portfolioIdentifier": {
+                                            "issuer": {
+                                                "@data": "UK Broker"
+                                            },
+                                            "assignedIdentifier": [
+                                                {
+                                                    "identifier": {
+                                                        "@data": "CollateralSchedule001"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        "collateralBalance": [
+                                            {
+                                                "amountBaseCurrency": {
+                                                    "value": 11107913.33,
+                                                    "unit": {
+                                                        "currency": {
+                                                            "@data": "GBP"
+                                                        }
+                                                    }
+                                                },
+                                                "payerReceiver": {
+                                                    "payerPartyReference": {
+                                                        "@ref:external": "UKBroker"
+                                                    },
+                                                    "receiverPartyReference": {
+                                                        "@ref:external": "UKLender"
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "collateralProvisions": {
+                                    "collateralType": "NonCash",
+                                    "eligibleCollateral": [
+                                        {
+                                            "collateralCriteria": {
+                                                "@type": "cdm.base.staticdata.asset.common.AssetType",
+                                                "assetType": "Security",
+                                                "securityType": "Equity"
+                                            },
+                                            "treatment": {
+                                                "valuationTreatment": {
+                                                    "marginPercentage": 1.02
+                                                },
+                                                "isIncluded": true
+                                            }
+                                        },
+                                        {
+                                            "collateralCriteria": {
+                                                "@type": "cdm.base.staticdata.asset.common.AssetType",
+                                                "assetType": "Security",
+                                                "securityType": "Equity"
+                                            },
+                                            "treatment": {
+                                                "valuationTreatment": {
+                                                    "haircutPercentage": 0.9
+                                                },
+                                                "isIncluded": true
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "tradeLot": [
+                        {
+                            "priceQuantity": [
+                                {
+                                    "price": [
+                                        {
+                                            "@key:scoped": "LendingFee-1",
+                                            "datedValue": [
+                                                {
+                                                    "date": "2025-05-15",
+                                                    "value": 0.01
+                                                }
+                                            ],
+                                            "unit": {
+                                                "currency": {
+                                                    "@data": "GBP"
+                                                }
+                                            },
+                                            "perUnitOf": {
+                                                "currency": {
+                                                    "@data": "GBP"
+                                                }
+                                            },
+                                            "priceType": "InterestRate",
+                                            "priceSubType": "Fee"
+                                        }
+                                    ],
+                                    "quantity": {
+                                        "@key:scoped": "MarketValue-1",
+                                        "value": 9801100,
+                                        "unit": {
+                                            "currency": {
+                                                "@data": "GBP"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "price": [
+                                        {
+                                            "@key:scoped": "AssetPrice-1",
+                                            "value": 9.8011,
+                                            "unit": {
+                                                "currency": {
+                                                    "@data": "GBP"
+                                                }
+                                            },
+                                            "perUnitOf": {
+                                                "financialUnit": "Share"
+                                            },
+                                            "priceType": "AssetPrice"
+                                        }
+                                    ],
+                                    "quantity": {
+                                        "@key:scoped": "AssetQuantity-1",
+                                        "value": 1000000,
+                                        "unit": {
+                                            "financialUnit": "Share"
+                                        }
+                                    },
+                                    "observable": {
+                                        "@key:scoped": "Observable-1",
+                                        "@data": {
+                                            "@type": "cdm.base.staticdata.asset.common.Security",
+                                            "identifier": [
+                                                {
+                                                    "identifier": {
+                                                        "@data": "GB00BDR05C01"
+                                                    },
+                                                    "identifierType": "ISIN"
+                                                }
+                                            ],
+                                            "assetType": "Security",
+                                            "securityType": "Equity"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "counterparty": [
+                        {
+                            "role": "Party1",
+                            "partyReference": {
+                                "@ref:external": "UKLender"
+                            }
+                        },
+                        {
+                            "role": "Party2",
+                            "partyReference": {
+                                "@ref:external": "UKBroker"
+                            }
+                        }
+                    ],
+                    "tradeIdentifier": [
+                        {
+                            "issuer": {
+                                "@data": "UK Broker"
+                            },
+                            "assignedIdentifier": [
+                                {
+                                    "identifier": {
+                                        "@data": "20445678222"
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "tradeDate": {
+                        "@data": "2025-05-15"
+                    },
+                    "party": [
+                        {
+                            "@key:external": "UKLender",
+                            "partyId": [
+                                {
+                                    "identifier": {
+                                        "@data": "FM1LEI11111111111111"
+                                    }
+                                }
+                            ],
+                            "name": {
+                                "@data": "UK Lender"
+                            }
+                        },
+                        {
+                            "@key:external": "UKBroker",
+                            "partyId": [
+                                {
+                                    "identifier": {
+                                        "@data": "CP001LEI111111111111"
+                                    }
+                                }
+                            ],
+                            "name": {
+                                "@data": "UK Broker"
+                            }
+                        }
+                    ],
+                    "partyRole": [
+                        {
+                            "partyReference": {
+                                "@ref:external": "UKLender"
+                            },
+                            "role": "Lender"
+                        },
+                        {
+                            "partyReference": {
+                                "@ref:external": "UKBroker"
+                            },
+                            "role": "Borrower"
+                        }
+                    ],
+                    "executionDetails": {
+                        "executionType": "OnVenue"
+                    },
+                    "contractDetails": {
+                        "documentation": [
+                            {
+                                "agreementDate": "2020-01-01",
+                                "legalAgreementIdentification": {
+                                    "agreementName": {
+                                        "agreementType": "MasterAgreement",
+                                        "masterAgreementType": {
+                                            "@data": "GMSLA"
+                                        }
+                                    },
+                                    "publisher": "ISLA",
+                                    "vintage": 2018
+                                },
+                                "contractualParty": [
+                                    {
+                                        "@ref:external": "UKBroker"
+                                    },
+                                    {
+                                        "@ref:external": "UKLender"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                "state": {
+                    "positionState": "Settled"
+                },
+                "transferHistory": [
+                    {
+                        "transfer": {
+                            "@type": "cdm.event.common.ScheduledTransfer",
+                            "quantity": {
+                                "value": 1000000,
+                                "unit": {
+                                    "financialUnit": "Share"
+                                }
+                            },
+                            "asset": {
+                                "@type": "cdm.base.staticdata.asset.common.Security",
+                                "identifier": [
+                                    {
+                                        "identifier": {
+                                            "@data": "GB00BDR05C01"
+                                        },
+                                        "identifierType": "ISIN"
+                                    }
+                                ],
+                                "assetType": "Security",
+                                "securityType": "Equity"
+                            },
+                            "settlementDate": {
+                                "adjustedDate": {
+                                    "@data": "2025-05-16"
+                                }
+                            },
+                            "payerReceiver": {
+                                "payerPartyReference": {
+                                    "@ref:external": "UKLender"
+                                },
+                                "receiverPartyReference": {
+                                    "@ref:external": "UKBroker"
+                                }
+                            },
+                            "transferType": "Principal"
+                        },
+                        "transferStatus": "Settled"
+                    },
+                    {
+                        "transfer": {
+                            "@type": "cdm.event.common.UnscheduledTransfer",
+                            "quantity": {
+                                "value": 1000000,
+                                "unit": {
+                                    "financialUnit": "Share"
+                                }
+                            },
+                            "asset": {
+                                "@type": "cdm.base.staticdata.asset.common.Security",
+                                "identifier": [
+                                    {
+                                        "identifier": {
+                                            "@data": "GB00BDR05C01"
+                                        },
+                                        "identifierType": "ISIN"
+                                    }
+                                ],
+                                "assetType": "Security",
+                                "securityType": "Equity"
+                            },
+                            "settlementDate": {
+                                "adjustedDate": {
+                                    "@data": "2025-06-10"
+                                }
+                            },
+                            "payerReceiver": {
+                                "payerPartyReference": {
+                                    "@ref:external": "UKBroker"
+                                },
+                                "receiverPartyReference": {
+                                    "@ref:external": "UKLender"
+                                }
+                            },
+                            "transferType": "Return"
+                        },
+                        "transferStatus": "Settled"
+                    }
+                ]
+            }
+        }
+    ],
+    "after": [
+        {
+            "trade": {
+                "product": {
+                    "taxonomy": [
+                        {
+                            "source": "ISDA",
+                            "value": {
+                                "name": {
+                                    "@data": "SecurityLending"
+                                }
+                            },
+                            "calculated": true
+                        }
+                    ],
+                    "economicTerms": {
+                        "effectiveDate": {
+                            "adjustableDate": {
+                                "unadjustedDate": "2025-05-15"
+                            }
+                        },
+                        "payout": [
+                            {
+                                "@type": "cdm.product.template.AssetPayout",
+                                "payerReceiver": {
+                                    "payer": "Party1",
+                                    "receiver": "Party2"
+                                },
+                                "priceQuantity": {
+                                    "quantitySchedule": {
+                                        "@ref:scoped": "AssetQuantity-1"
+                                    },
+                                    "priceSchedule": [
+                                        {
+                                            "@ref:scoped": "AssetPrice-1"
+                                        },
+                                        {
+                                            "@ref:scoped": "LendingFee-1"
+                                        }
+                                    ]
+                                },
+                                "settlementTerms": {
+                                    "settlementType": "Physical",
+                                    "settlementDate": {
+                                        "adjustableOrRelativeDate": {
+                                            "unadjustedDate": "2025-05-16"
+                                        }
+                                    },
+                                    "securitySettlementCentre": "SecuritySettlementCentre",
+                                    "cashSettlementCentre": "CashSettlementCentre"
+                                },
+                                "assetLeg": [
+                                    {
+                                        "settlementDate": {
+                                            "adjustableDate": {
+                                                "adjustedDate": {
+                                                    "@data": "2025-05-16"
+                                                }
+                                            }
+                                        },
+                                        "deliveryMethod": "FreeOfPayment"
+                                    }
+                                ],
+                                "underlier": {
+                                    "@type": "cdm.base.staticdata.asset.common.Security",
+                                    "identifier": [
+                                        {
+                                            "identifier": {
+                                                "@data": "GB00BDR05C01"
+                                            },
+                                            "identifierType": "ISIN"
+                                        }
+                                    ],
+                                    "assetType": "Security",
+                                    "securityType": "Equity"
+                                },
+                                "minimumFee": {
+                                    "value": 10,
+                                    "unit": {
+                                        "currency": {
+                                            "@data": "USD"
+                                        }
+                                    }
+                                }
+                            }
+                        ],
+                        "collateral": {
+                            "collateralPortfolio": [
+                                {
+                                    "portfolioIdentifier": {
+                                        "issuer": {
+                                            "@data": "UK Broker"
+                                        },
+                                        "assignedIdentifier": [
+                                            {
+                                                "identifier": {
+                                                    "@data": "CollateralSchedule001"
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "collateralBalance": [
+                                        {
+                                            "amountBaseCurrency": {
+                                                "value": 11107913.33,
+                                                "unit": {
+                                                    "currency": {
+                                                        "@data": "GBP"
+                                                    }
+                                                }
+                                            },
+                                            "payerReceiver": {
+                                                "payerPartyReference": {
+                                                    "@ref:external": "UKBroker"
+                                                },
+                                                "receiverPartyReference": {
+                                                    "@ref:external": "UKLender"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "collateralProvisions": {
+                                "collateralType": "NonCash",
+                                "eligibleCollateral": [
+                                    {
+                                        "collateralCriteria": {
+                                            "@type": "cdm.base.staticdata.asset.common.AssetType",
+                                            "assetType": "Security",
+                                            "securityType": "Equity"
+                                        },
+                                        "treatment": {
+                                            "valuationTreatment": {
+                                                "marginPercentage": 1.02
+                                            },
+                                            "isIncluded": true
+                                        }
+                                    },
+                                    {
+                                        "collateralCriteria": {
+                                            "@type": "cdm.base.staticdata.asset.common.AssetType",
+                                            "assetType": "Security",
+                                            "securityType": "Equity"
+                                        },
+                                        "treatment": {
+                                            "valuationTreatment": {
+                                                "haircutPercentage": 0.9
+                                            },
+                                            "isIncluded": true
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "tradeLot": [
+                    {
+                        "priceQuantity": [
+                            {
+                                "price": [
+                                    {
+                                        "@key:scoped": "LendingFee-1",
+                                        "datedValue": [
+                                            {
+                                                "date": "2025-05-15",
+                                                "value": 0.01
+                                            }
+                                        ],
+                                        "unit": {
+                                            "currency": {
+                                                "@data": "GBP"
+                                            }
+                                        },
+                                        "perUnitOf": {
+                                            "currency": {
+                                                "@data": "GBP"
+                                            }
+                                        },
+                                        "priceType": "InterestRate",
+                                        "priceSubType": "Fee"
+                                    }
+                                ],
+                                "quantity": {
+                                    "@key:scoped": "MarketValue-1",
+                                    "value": 0,
+                                    "unit": {
+                                        "currency": {
+                                            "@data": "GBP"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "price": [
+                                    {
+                                        "@key:scoped": "AssetPrice-1",
+                                        "value": 9.8011,
+                                        "unit": {
+                                            "currency": {
+                                                "@data": "GBP"
+                                            }
+                                        },
+                                        "perUnitOf": {
+                                            "financialUnit": "Share"
+                                        },
+                                        "priceType": "AssetPrice"
+                                    }
+                                ],
+                                "quantity": {
+                                    "@key:scoped": "AssetQuantity-1",
+                                    "value": 0,
+                                    "unit": {
+                                        "financialUnit": "Share"
+                                    }
+                                },
+                                "observable": {
+                                    "@key:scoped": "Observable-1",
+                                    "@data": {
+                                        "@type": "cdm.base.staticdata.asset.common.Security",
+                                        "identifier": [
+                                            {
+                                                "identifier": {
+                                                    "@data": "GB00BDR05C01"
+                                                },
+                                                "identifierType": "ISIN"
+                                            }
+                                        ],
+                                        "assetType": "Security",
+                                        "securityType": "Equity"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "counterparty": [
+                    {
+                        "role": "Party1",
+                        "partyReference": {
+                            "@ref:external": "UKLender"
+                        }
+                    },
+                    {
+                        "role": "Party2",
+                        "partyReference": {
+                            "@ref:external": "UKBroker"
+                        }
+                    }
+                ],
+                "tradeIdentifier": [
+                    {
+                        "issuer": {
+                            "@data": "UK Broker"
+                        },
+                        "assignedIdentifier": [
+                            {
+                                "identifier": {
+                                    "@data": "20445678222"
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "tradeDate": {
+                    "@data": "2025-05-15"
+                },
+                "party": [
+                    {
+                        "@key:external": "UKLender",
+                        "partyId": [
+                            {
+                                "identifier": {
+                                    "@data": "FM1LEI11111111111111"
+                                }
+                            }
+                        ],
+                        "name": {
+                            "@data": "UK Lender"
+                        }
+                    },
+                    {
+                        "@key:external": "UKBroker",
+                        "partyId": [
+                            {
+                                "identifier": {
+                                    "@data": "CP001LEI111111111111"
+                                }
+                            }
+                        ],
+                        "name": {
+                            "@data": "UK Broker"
+                        }
+                    }
+                ],
+                "partyRole": [
+                    {
+                        "partyReference": {
+                            "@ref:external": "UKLender"
+                        },
+                        "role": "Lender"
+                    },
+                    {
+                        "partyReference": {
+                            "@ref:external": "UKBroker"
+                        },
+                        "role": "Borrower"
+                    }
+                ],
+                "executionDetails": {
+                    "executionType": "OnVenue"
+                },
+                "contractDetails": {
+                    "documentation": [
+                        {
+                            "agreementDate": "2020-01-01",
+                            "legalAgreementIdentification": {
+                                "agreementName": {
+                                    "agreementType": "MasterAgreement",
+                                    "masterAgreementType": {
+                                        "@data": "GMSLA"
+                                    }
+                                },
+                                "publisher": "ISLA",
+                                "vintage": 2018
+                            },
+                            "contractualParty": [
+                                {
+                                    "@ref:external": "UKBroker"
+                                },
+                                {
+                                    "@ref:external": "UKLender"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            "state": {
+                "closedState": {
+                    "state": "Terminated"
+                },
+                "positionState": "Closed"
+            },
+            "transferHistory": [
+                {
+                    "transfer": {
+                        "@type": "cdm.event.common.ScheduledTransfer",
+                        "quantity": {
+                            "value": 1000000,
+                            "unit": {
+                                "financialUnit": "Share"
+                            }
+                        },
+                        "asset": {
+                            "@type": "cdm.base.staticdata.asset.common.Security",
+                            "identifier": [
+                                {
+                                    "identifier": {
+                                        "@data": "GB00BDR05C01"
+                                    },
+                                    "identifierType": "ISIN"
+                                }
+                            ],
+                            "assetType": "Security",
+                            "securityType": "Equity"
+                        },
+                        "settlementDate": {
+                            "adjustedDate": {
+                                "@data": "2025-05-16"
+                            }
+                        },
+                        "payerReceiver": {
+                            "payerPartyReference": {
+                                "@ref:external": "UKLender"
+                            },
+                            "receiverPartyReference": {
+                                "@ref:external": "UKBroker"
+                            }
+                        },
+                        "transferType": "Principal"
+                    },
+                    "transferStatus": "Settled"
+                },
+                {
+                    "transfer": {
+                        "@type": "cdm.event.common.UnscheduledTransfer",
+                        "quantity": {
+                            "value": 1000000,
+                            "unit": {
+                                "financialUnit": "Share"
+                            }
+                        },
+                        "asset": {
+                            "@type": "cdm.base.staticdata.asset.common.Security",
+                            "identifier": [
+                                {
+                                    "identifier": {
+                                        "@data": "GB00BDR05C01"
+                                    },
+                                    "identifierType": "ISIN"
+                                }
+                            ],
+                            "assetType": "Security",
+                            "securityType": "Equity"
+                        },
+                        "settlementDate": {
+                            "adjustedDate": {
+                                "@data": "2025-06-10"
+                            }
+                        },
+                        "payerReceiver": {
+                            "payerPartyReference": {
+                                "@ref:external": "UKBroker"
+                            },
+                            "receiverPartyReference": {
+                                "@ref:external": "UKLender"
+                            }
+                        },
+                        "transferType": "Return"
+                    },
+                    "transferStatus": "Settled"
+                }
+            ]
+        }
+    ]
+}
